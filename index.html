@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Linu Pinto — Mathematics &amp; Deep Learning Optimization</title>
+<meta name="description" content="Academic portfolio of Dr. Linu Pinto, Assistant Professor, Department of Mathematics, Cochin University of Science and Technology. Research in optimization for deep learning, activation functions, and wavelet embeddings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --oxford:#002147;
+    --oxford-90:#0b2e57;
+    --oxford-70:#3a5578;
+    --oxford-10:#e8edf3;
+    --oxford-05:#f4f6f9;
+    --ink:#1b2430;
+    --muted:#5b6675;
+    --rule:#d9dfe7;
+    --paper:#ffffff;
+    --serif:"EB Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:var(--oxford);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+  a:hover{border-bottom-color:var(--oxford)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ---------- Navigation ---------- */
+  header.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent;transition:border-color .3s, box-shadow .3s}
+  header.nav.scrolled{border-bottom-color:var(--rule);box-shadow:0 2px 14px rgba(0,33,71,.05)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--oxford);letter-spacing:.01em;border:0}
+  .brand:hover{border:0}
+  .nav ul{list-style:none;display:flex;gap:26px}
+  .nav ul a{font-size:.86rem;font-weight:500;color:var(--muted);letter-spacing:.02em;border:0;padding:6px 0;position:relative}
+  .nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--oxford);transition:width .25s}
+  .nav ul a:hover,.nav ul a.active{color:var(--oxford)}
+  .nav ul a.active::after,.nav ul a:hover::after{width:100%}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:36px;height:36px;position:relative}
+  .burger span{position:absolute;left:7px;right:7px;height:1.5px;background:var(--oxford);transition:transform .25s,opacity .25s}
+  .burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:18px}.burger span:nth-child(3){top:24px}
+  .burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--oxford);color:#fff;overflow:hidden}
+  #field{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;padding-top:64px}
+  .monogram{width:168px;height:168px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;font-family:var(--serif);font-size:3.6rem;letter-spacing:.04em;background:rgba(255,255,255,.04)}
+  .hero .eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:14px}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.05;margin-bottom:14px}
+  .hero .role{font-size:1.06rem;color:rgba(255,255,255,.88);margin-bottom:6px}
+  .hero .inst{font-size:.95rem;color:rgba(255,255,255,.66);margin-bottom:26px}
+  .typed{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#fff;min-height:1.8em;margin-bottom:30px}
+  .typed .caret{display:inline-block;width:1px;height:1.1em;background:#fff;margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;font-size:.86rem;font-weight:500;letter-spacing:.02em;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:2px;transition:background .2s,color .2s}
+  .btn:hover{background:#fff;color:var(--oxford);border-bottom-color:rgba(255,255,255,.6)}
+  .btn.solid{background:#fff;color:var(--oxford)}
+  .btn.solid:hover{background:transparent;color:#fff}
+  .btn svg{width:15px;height:15px}
+  .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.6);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border:0;text-align:center}
+  .scroll-cue:hover{border:0;color:#fff}
+  .scroll-cue i{display:block;width:1px;height:34px;background:rgba(255,255,255,.5);margin:8px auto 0;animation:drop 2s ease-in-out infinite}
+  @keyframes drop{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+  .field-caption{position:absolute;right:24px;bottom:24px;z-index:2;font-family:var(--serif);font-style:italic;font-size:.85rem;color:rgba(255,255,255,.5)}
+
+  /* ---------- Sections ---------- */
+  section{padding:96px 0;border-bottom:1px solid var(--rule)}
+  section.alt{background:var(--oxford-05)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px}
+  .sec-num{font-family:var(--serif);font-size:1rem;color:var(--oxford-70)}
+  .sec-head h2{font-family:var(--serif);font-weight:500;font-size:2.3rem;color:var(--oxford);line-height:1.1}
+  .sec-head .line{flex:1;height:1px;background:var(--rule)}
+  .lead{font-family:var(--serif);font-size:1.32rem;line-height:1.6;color:var(--ink);max-width:820px}
+  p+p{margin-top:1em}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:56px}
+  .about-grid .lead{margin-bottom:22px}
+  .about-grid p{color:var(--muted)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);align-self:start}
+  .stat{background:var(--paper);padding:24px 20px}
+  .stat b{display:block;font-family:var(--serif);font-weight:500;font-size:2.4rem;color:var(--oxford);line-height:1}
+  .stat span{display:block;font-size:.8rem;color:var(--muted);margin-top:8px;line-height:1.4}
+  .highlight{margin-top:28px;border-left:2px solid var(--oxford);padding:4px 0 4px 20px;font-size:.95rem;color:var(--ink)}
+  .highlight strong{color:var(--oxford)}
+
+  /* Research */
+  .research-intro{margin-bottom:44px}
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .theme{background:var(--paper);border:1px solid var(--rule);padding:28px 26px;transition:border-color .25s, transform .25s, box-shadow .25s}
+  .theme:hover{border-color:var(--oxford);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,33,71,.07)}
+  .theme svg{width:44px;height:44px;stroke:var(--oxford);fill:none;stroke-width:1.3;margin-bottom:18px}
+  .theme h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;color:var(--oxford);margin-bottom:10px;line-height:1.25}
+  .theme p{font-size:.92rem;color:var(--muted)}
+  .theme-k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oxford-70);margin-bottom:6px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .chips span{font-family:var(--serif);font-style:italic;font-size:.88rem;color:var(--oxford);border-bottom:1px solid var(--rule);padding:0 2px}
+  .theme-dark{background:var(--oxford);border-color:var(--oxford)}
+  .theme-dark svg{stroke:#fff}
+  .theme-dark h3{color:#fff}.theme-dark p{color:rgba(255,255,255,.8)}.theme-dark .theme-k{color:rgba(255,255,255,.6)}
+  .theme{display:flex;flex-direction:column}
+  .applications{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.88rem;color:var(--muted)}
+  .tag{display:inline-block;padding:4px 12px;border:1px solid var(--rule);background:var(--paper);font-size:.8rem;color:var(--oxford);border-radius:20px}
+
+  /* Timeline */
+  .timeline{position:relative;padding-left:32px}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--rule)}
+  .t-item{position:relative;padding-bottom:44px}
+  .t-item:last-child{padding-bottom:0}
+  .t-item::before{content:"";position:absolute;left:-32px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1.5px solid var(--oxford)}
+  .t-item.current::before{background:var(--oxford)}
+  .t-date{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oxford-70);margin-bottom:4px}
+  .t-item h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;color:var(--oxford);line-height:1.25}
+  .t-org{font-size:.92rem;color:var(--muted);margin-bottom:14px}
+  .t-item ul{list-style:none}
+  .t-item li{position:relative;padding-left:18px;margin-bottom:8px;font-size:.95rem}
+  .t-item li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--oxford)}
+
+  /* Teaching */
+  .teach-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .teach-grid h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--oxford);margin-bottom:18px}
+  .course-list{display:flex;flex-wrap:wrap;gap:8px}
+  .syllabus{border-top:1px solid var(--rule)}
+  .syllabus li{list-style:none;display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:.94rem}
+  .syllabus code{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--oxford);letter-spacing:.03em}
+  .note{margin-top:30px;padding:20px 22px;background:var(--paper);border:1px solid var(--rule);font-size:.92rem;color:var(--muted)}
+  .note strong{color:var(--oxford)}
+
+  /* Supervision */
+  .phd-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:44px}
+  .phd{border:1px solid var(--rule);padding:26px;position:relative;background:var(--paper)}
+  .phd .label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oxford-70);margin-bottom:8px}
+  .phd h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;color:var(--oxford);line-height:1.3}
+  .projects h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--oxford);margin-bottom:18px}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+  .proj-grid div{background:var(--paper);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 18px;font-size:.9rem;transition:background .2s,color .2s}
+  .proj-grid div:hover{background:var(--oxford);color:#fff}
+  .fellow{margin-top:36px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;padding:26px;background:var(--oxford);color:#fff}
+  .fellow svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:1.3}
+  .fellow h4{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin-bottom:6px}
+  .fellow p{font-size:.92rem;color:rgba(255,255,255,.82)}
+
+  /* Publications */
+  .pub-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
+  .search{flex:1;min-width:220px;max-width:360px;position:relative}
+  .search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--rule);font:inherit;font-size:.9rem;color:var(--ink);background:var(--paper);border-radius:2px;outline:none;transition:border-color .2s}
+  .search input:focus{border-color:var(--oxford)}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+  .scholar-link{font-size:.88rem;font-weight:500}
+  .pub{display:grid;grid-template-columns:70px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--rule)}
+  .pub:last-of-type{border-bottom:1px solid var(--rule)}
+  .pub-year{font-family:var(--serif);font-size:1.6rem;color:var(--oxford);line-height:1}
+  .pub h3{font-family:var(--serif);font-weight:500;font-size:1.22rem;line-height:1.35;color:var(--ink);margin-bottom:6px}
+  .pub .authors{font-size:.9rem;color:var(--muted)}
+  .pub .authors b{color:var(--ink);font-weight:600}
+  .pub .venue{font-size:.9rem;font-style:italic;color:var(--ink);margin-top:2px}
+  .pub-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .badge{font-size:.72rem;font-weight:600;letter-spacing:.06em;padding:3px 9px;border:1px solid var(--oxford);color:var(--oxford);border-radius:2px}
+  .badge.fill{background:var(--oxford);color:#fff}
+  .linkbtn{font-size:.8rem;font-weight:500;background:none;border:0;color:var(--oxford);cursor:pointer;font-family:inherit;padding:0;border-bottom:1px solid transparent}
+  .linkbtn:hover{border-bottom-color:var(--oxford)}
+  .no-results{display:none;padding:30px 0;color:var(--muted);font-style:italic}
+  .reviewer{margin-top:28px;font-size:.92rem;color:var(--muted)}
+  .reviewer strong{color:var(--oxford)}
+
+  /* Talks */
+  .talks{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .talk{background:var(--paper);border:1px solid var(--rule);padding:24px 26px;transition:border-color .25s}
+  .talk:hover{border-color:var(--oxford)}
+  .talk .kind{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oxford-70);margin-bottom:8px}
+  .talk h3{font-family:var(--serif);font-weight:500;font-style:italic;font-size:1.2rem;color:var(--oxford);line-height:1.35;margin-bottom:8px}
+  .talk p{font-size:.88rem;color:var(--muted)}
+  .talk.feature{grid-column:1 / -1;background:var(--oxford);border-color:var(--oxford)}
+  .talk.feature .kind{color:rgba(255,255,255,.65)}
+  .talk.feature h3{color:#fff;font-size:1.45rem}
+  .talk.feature p{color:rgba(255,255,255,.78)}
+  .talks-intro{margin-bottom:32px;color:var(--muted);max-width:780px}
+
+  /* Education */
+  .edu{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .edu-card{border-top:2px solid var(--oxford);padding-top:22px}
+  .edu-card .t-date{margin-bottom:10px}
+  .edu-card h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;color:var(--oxford);margin-bottom:6px}
+  .edu-card p{font-size:.9rem;color:var(--muted)}
+  .edu-card .thesis{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--ink);line-height:1.45}
+  .extras{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .extras div{padding:20px 0;border-top:1px solid var(--rule)}
+  .extras h4{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oxford-70);margin-bottom:8px;font-weight:600}
+  .extras p{font-size:.94rem}
+
+  /* Contact */
+  #contact{background:var(--oxford);color:#fff;border-bottom:0}
+  #contact .sec-head h2{color:#fff}
+  #contact .sec-num{color:rgba(255,255,255,.6)}
+  #contact .sec-head .line{background:rgba(255,255,255,.2)}
+  .contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .contact-grid .lead{color:#fff}
+  .contact-list{list-style:none}
+  .contact-list li{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:.94rem}
+  .contact-list li:first-child{border-top:1px solid rgba(255,255,255,.18)}
+  .contact-list .k{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .contact-list a{color:#fff;word-break:break-word}
+  .contact-list a:hover{border-bottom-color:#fff}
+  .copy{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font:inherit;font-size:.72rem;padding:4px 10px;cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
+  .copy:hover{background:#fff;color:var(--oxford)}
+  footer{background:var(--oxford);color:rgba(255,255,255,.55);font-size:.8rem;padding:26px 0;border-top:1px solid rgba(255,255,255,.12)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* Toast + back-to-top */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;font-size:.85rem;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .to-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;background:var(--oxford);color:#fff;border:0;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:40;box-shadow:0 6px 16px rgba(0,33,71,.25)}
+  .to-top.show{opacity:1;transform:none}
+  .to-top svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .typed .caret,.scroll-cue i{animation:none}
+  }
+
+  /* Responsive */
+  @media (max-width:920px){
+    .nav ul{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--rule);max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .nav ul.open{max-height:520px}
+    .nav ul li a{display:block;padding:14px 28px;border-top:1px solid var(--rule)}
+    .nav ul a::after{display:none}
+    .burger{display:block}
+    .about-grid,.teach-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .themes,.edu,.extras{grid-template-columns:1fr 1fr}
+    .proj-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    section{padding:72px 0}
+    .hero .wrap{grid-template-columns:1fr;gap:28px;text-align:left}
+    .monogram{width:104px;height:104px;font-size:2.3rem}
+    .themes,.edu,.extras,.phd-grid,.talks,.proj-grid{grid-template-columns:1fr}
+    .sec-head h2{font-size:1.9rem}
+    .pub{grid-template-columns:1fr;gap:8px}
+    .syllabus li{grid-template-columns:1fr;gap:4px}
+    .contact-list li{grid-template-columns:1fr auto}
+    .contact-list .k{grid-column:1 / -1}
+    .field-caption{display:none}
+  }
+  @media print{
+    header.nav,.to-top,.scroll-cue,#field,.btns,.pub-tools,.copy{display:none!important}
+    .hero{min-height:auto;padding:40px 0}
+    .reveal{opacity:1;transform:none}
+    section{padding:32px 0;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">Linu Pinto</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#supervision">Supervision</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<div class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="monogram" aria-hidden="true">LP</div>
+    <div>
+      <div class="eyebrow">Spectral Theory · Deep Learning · Quantum–Classical AI</div>
+      <h1>Dr. Linu Pinto</h1>
+      <div class="role">Assistant Professor, Department of Mathematics</div>
+      <div class="inst">Cochin University of Science and Technology, Kochi, Kerala, India</div>
+      <div class="typed" aria-live="polite"><span id="typed"></span><span class="caret"></span></div>
+      <div class="btns">
+        <a class="btn solid" href="#publications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Publications
+        </a>
+        <a class="btn" href="https://scholar.google.com/citations?user=psVRYygAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+          Google Scholar
+        </a>
+        <a class="btn" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          Contact
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="field-caption" id="fieldCaption">x ↦ Ax : a linear map acting on the plane</div>
+  <a href="#about" class="scroll-cue">Scroll<i></i></a>
+</div>
+
+<!-- ======================= ABOUT ======================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2>About</h2><span class="line"></span></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="lead">I am a mathematician who works on the matrix analysis behind deep learning: using spectral theory to understand how gradients flow through neural networks, and carrying those tools over to hybrid quantum–classical models.</p>
+        <p>I have been an Assistant Professor in the Department of Mathematics at Cochin University of Science and Technology since 13 February 2023. Before that I was a Postdoctoral Fellow in the Department of Computer Applications, where I strengthened my computational and programming skills, particularly in developing and optimizing deep learning algorithms.</p>
+        <p>Over two years of teaching I introduced a new course on Optimization in Machine Learning for undergraduate and postgraduate students, which encouraged many of them to take up the field. I have also supervised many graduate and postgraduate internships on deep learning optimization. Besides publishing in Elsevier journals, I have served as a reviewer for the Elsevier SCI journal <em>Information Sciences</em>.</p>
+        <div class="highlight">
+          Students on six-month internships in deep learning optimization under my supervision won <strong>international doctoral fellowships</strong> during the internship itself: a Ph.D. position at the <strong>University of Nottingham (UK)</strong> under the IN-DEEP European Doctoral Network, and an <strong>MSCA Doctoral Network</strong> predoctoral fellowship at the <strong>Public University of Navarre (Spain)</strong> under the FINALITY project.
+        </div>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><b data-count="4">0</b><span>Q1 journal publications</span></div>
+        <div class="stat"><b data-count="2">0</b><span>Doctoral students supervised</span></div>
+        <div class="stat"><b data-count="4">0</b><span>Syllabi prepared for the curriculum</span></div>
+        <div class="stat"><b data-count="8">0</b><span>Mathematics courses taught</span></div>
+        <div class="stat"><b data-count="2">0</b><span>International doctoral fellowships won by interns</span></div>
+        <div class="stat"><b data-count="11">0</b><span>Supervised project and internship topics</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RESEARCH ======================= -->
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2>Research Interests</h2><span class="line"></span></div>
+    <p class="lead research-intro reveal">My research builds the matrix-analytic and optimisation-theoretic foundations of deep learning. I use spectral theory to explain and control how gradients move through modern architectures, and I extend these tools to hybrid quantum–classical neural networks.</p>
+    <div class="themes">
+      <div class="theme reveal">
+        <svg viewBox="0 0 48 48"><path d="M6 42V6M6 42h36"/><path d="M8 38 C16 38 18 10 24 10 S32 30 42 34"/><path d="M6 24h36" stroke-dasharray="2 3"/></svg>
+        <div class="theme-k">Spectral theory</div>
+        <h3>Spectral Analysis of Gradient Flow</h3>
+        <p>How eigenvalues and singular values of weight matrices differ in backpropagation. Jordan blocks and non-normal weights can make gradients grow for a while even when the spectral radius is below one. I study how that structure appears during training, through neuron chains, rank-one gradient updates and eigenvalue collisions.</p>
+        <div class="chips"><span>Jordan form</span><span>non-normality</span><span>spectral radius</span></div>
+      </div>
+      <div class="theme reveal">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><ellipse cx="24" cy="24" rx="18" ry="6"/><path d="M24 6v18l9-12"/><circle cx="33" cy="12" r="1.6"/></svg>
+        <div class="theme-k">Quantum–classical</div>
+        <h3>Hybrid Quantum–Classical Architectures</h3>
+        <p>Unitary quantum layers as operators that reshape the spectrum. Which eigenvalue configurations can be reached while the singular values stay fixed? I also design trainable rotation-gate circuits and penalty terms that stabilise hybrid MLP layers.</p>
+        <div class="chips"><span>Weyl inequalities</span><span>polar decomposition</span><span>unitary layers</span></div>
+      </div>
+      <div class="theme reveal">
+        <svg viewBox="0 0 48 48"><path d="M4 36 C14 36 16 12 24 12 S34 12 44 12"/><path d="M4 40h40" stroke-dasharray="2 3"/><circle cx="24" cy="12" r="1.6"/></svg>
+        <div class="theme-k">Rayleigh quotients</div>
+        <h3>Quantum Layers as Activation Functions</h3>
+        <p>Quantum expectation values read as Rayleigh quotients, to analyse saturation, output range and vanishing gradients. The same lens covers noise robustness and the trade-off between robustness and trainability that lies behind barren plateaus.</p>
+        <div class="chips"><span>Courant–Fischer</span><span>Cauchy interlacing</span><span>Geršgorin</span><span>Hoffman–Wielandt</span></div>
+      </div>
+      <div class="theme reveal">
+        <svg viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="20" ry="13"/><ellipse cx="24" cy="26" rx="12" ry="7.5"/><ellipse cx="24" cy="26" rx="4.5" ry="2.8"/><path d="M6 10 L13 17 L18 20 L22 24"/><circle cx="6" cy="10" r="1.6"/></svg>
+        <div class="theme-k">Building blocks</div>
+        <h3>Activation Functions &amp; Optimisers</h3>
+        <p>New activation functions, such as modified Gaussian activations that reduce dead neurons and gradient problems. First- and second-order optimisers (Adam, Newton and quasi-Newton methods) for MLPs, RNNs/LSTMs, CNNs and Transformers.</p>
+        <div class="chips"><span>modified Gaussian</span><span>Adam</span><span>quasi-Newton</span></div>
+      </div>
+      <div class="theme reveal">
+        <svg viewBox="0 0 48 48"><path d="M2 24 C6 24 7 12 10 12 S13 36 16 36 S19 16 22 16 S25 30 28 30 S31 21 34 21 S37 26 40 26 S44 24 46 24"/></svg>
+        <div class="theme-k">Analysis</div>
+        <h3>Wavelet Embeddings &amp; Convergence Theory</h3>
+        <p>Wavelet-based embeddings for better learned representations. Measure-theoretic and functional-analytic analysis of how deep learning algorithms converge.</p>
+        <div class="chips"><span>wavelets</span><span>measure theory</span><span>functional analysis</span></div>
+      </div>
+      <div class="theme theme-dark reveal">
+        <svg viewBox="0 0 48 48"><path d="M24 12 C18 8 10 8 4 10v28c6-2 14-2 20 2 6-4 14-4 20-2V10c-6-2-14-2-20 2z"/><path d="M24 12v28"/></svg>
+        <div class="theme-k">Research into teaching</div>
+        <h3>From Research to the Classroom</h3>
+        <p>These methods feed straight into teaching, through the Ph.D. elective <em>Linear Algebra and Optimisation in Deep Learning</em> and research-oriented lecture notes.</p>
+      </div>
+    </div>
+    <div class="applications reveal">
+      <span>Target application domains:</span>
+      <span class="tag">Medical diagnostics</span>
+      <span class="tag">Language modelling</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EXPERIENCE ======================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2>Experience</h2><span class="line"></span></div>
+    <div class="timeline">
+      <div class="t-item current reveal">
+        <div class="t-date">February 2023 — Present</div>
+        <h3>Assistant Professor</h3>
+        <div class="t-org">Department of Mathematics, Cochin University of Science and Technology</div>
+        <ul>
+          <li>Teaches Linear Algebra, Calculus, Applied Mathematics, Metric Topology, Measure Theory, Wavelets, Optimization in Machine Learning, and the Computational Mathematics Laboratory.</li>
+          <li>Introduced a new departmental elective, <em>Advanced Optimization Methods and Machine Learning</em>.</li>
+          <li>Supervises two doctoral students in deep learning optimization.</li>
+          <li>Guides graduate and postgraduate projects and internships on optimization and transformations in deep learning.</li>
+          <li>Teaches with Beamer presentations, using figures and animations built in Python.</li>
+        </ul>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">September 2022 — February 2023</div>
+        <h3>Postdoctoral Fellow</h3>
+        <div class="t-org">Department of Computer Applications, Cochin University of Science and Technology</div>
+        <ul>
+          <li>Taught <em>Mathematics for Machine Learning and AI</em> to Master of Computer Applications students.</li>
+          <li>Developed deep learning algorithms and wrote the Python code from scratch, without TensorFlow modules.</li>
+        </ul>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">December 2015 — September 2021</div>
+        <h3>Doctoral Research</h3>
+        <div class="t-org">Department of Mathematics, Cochin University of Science and Technology</div>
+        <ul>
+          <li>Thesis on analytical approximation of deep neural networks for classification functions in fuzzy domains.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TEACHING ======================= -->
+<section id="teaching" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Teaching</h2><span class="line"></span></div>
+    <div class="teach-grid">
+      <div class="reveal">
+        <h3>Courses Taught</h3>
+        <div class="course-list">
+          <span class="tag">Linear Algebra</span>
+          <span class="tag">Calculus</span>
+          <span class="tag">Applied Mathematics</span>
+          <span class="tag">Metric Topology</span>
+          <span class="tag">Measure Theory</span>
+          <span class="tag">Wavelets</span>
+          <span class="tag">Optimization in Machine Learning</span>
+          <span class="tag">Computational Mathematics Laboratory</span>
+          <span class="tag">Mathematics for ML &amp; AI (MCA)</span>
+          <span class="tag">Linear Algebra &amp; Optimisation in Deep Learning (Ph.D. elective)</span>
+        </div>
+        <div class="note">
+          <strong>Teaching approach.</strong> Lectures are given as Beamer presentations with figures and animations made in Python, so students can see abstract transformations and optimization dynamics rather than only reading about them. Research-oriented lecture notes accompany the courses.
+        </div>
+      </div>
+      <div class="reveal">
+        <h3>Syllabi Prepared for the Curriculum</h3>
+        <ul class="syllabus">
+          <li><code>MAT 10511 / 10611</code><span>Introduction to Optimization in Machine Learning</span></li>
+          <li><code>MAT 2319 / 2419</code><span>Advanced Optimization Methods and Machine Learning</span></li>
+          <li><code>MAT 2205</code><span>Computational Mathematics Laboratory</span></li>
+          <li><code>MAT 10404</code><span>Basics in Python Programming</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SUPERVISION ======================= -->
+<section id="supervision">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2>Supervision</h2><span class="line"></span></div>
+    <div class="phd-grid">
+      <div class="phd reveal">
+        <div class="label">Doctoral research · Ongoing</div>
+        <h3>Advanced Optimization Techniques in Deep Learning</h3>
+      </div>
+      <div class="phd reveal">
+        <div class="label">Doctoral research · Ongoing</div>
+        <h3>Optimization in Deep Learning with Wavelet Embeddings</h3>
+      </div>
+    </div>
+    <div class="projects reveal">
+      <h3>Project &amp; Internship Topics Guided</h3>
+      <div class="proj-grid">
+        <div>Transformation and Optimization in Deep Learning for Trajectory Analysis</div>
+        <div>Mathematics for Quantum Computing</div>
+        <div>Optimization Algorithms in Deep Learning</div>
+        <div>Linear Algebra and Optimization in Machine Learning</div>
+        <div>SVD and its Application to Machine Learning</div>
+        <div>Gradient Descent</div>
+        <div>Convexity and Hessian Analysis in Machine Learning</div>
+        <div>Optimization in CNNs</div>
+        <div>Optimization in Transformers</div>
+        <div>Optimization in Computational Graphs</div>
+        <div>Matrix Factorization for Recommender Systems</div>
+      </div>
+    </div>
+    <div class="fellow reveal">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>
+      <div>
+        <h4>Student outcomes</h4>
+        <p>Interns working with me on deep learning optimization won a Ph.D. position at the University of Nottingham (IN-DEEP European Doctoral Network) and an MSCA Doctoral Network predoctoral fellowship at the Public University of Navarre (FINALITY project).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PUBLICATIONS ======================= -->
+<section id="publications" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">06</span><h2>Recent Publications</h2><span class="line"></span></div>
+    <div class="pub-tools reveal">
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="pubSearch" placeholder="Filter by title, journal or keyword…" aria-label="Filter publications">
+      </label>
+      <a class="scholar-link" href="https://scholar.google.com/citations?user=psVRYygAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar →</a>
+    </div>
+
+    <div id="pubList">
+      <article class="pub reveal" data-cite="Pinto, L., KN, S., John, T., &amp; M V, J. (2025). Towards the Theory for Mitigating Gradient Issues and Dead Neurons in Deep Learning Through a Modified Gaussian Activation Function. Neural Networks. https://doi.org/10.1016/j.neunet.2025.108353">
+        <div class="pub-year">2025</div>
+        <div>
+          <h3>Towards the Theory for Mitigating Gradient Issues and Dead Neurons in Deep Learning Through a Modified Gaussian Activation Function</h3>
+          <div class="authors"><b>Pinto, L.</b>, KN, S., John, T., &amp; M V, J.</div>
+          <div class="venue">Neural Networks, Elsevier (accepted)</div>
+          <div class="pub-meta">
+            <span class="badge fill">Q1</span>
+            <a class="linkbtn" href="https://doi.org/10.1016/j.neunet.2025.108353" target="_blank" rel="noopener">DOI ↗</a>
+            <button class="linkbtn cite-btn" type="button">Copy citation</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub reveal" data-cite="Savitha, K. N., Pinto, L., Gopalan, S., &amp; Balasubramaniam, P. (2025). Equivalence class and modified Gaussian methods for normalization of time series data on AI models. Expert Systems with Applications, 277, 127166.">
+        <div class="pub-year">2025</div>
+        <div>
+          <h3>Equivalence Class and Modified Gaussian Methods for Normalization of Time Series Data on AI Models</h3>
+          <div class="authors">Savitha, K. N., <b>Pinto, L.</b>, Gopalan, S., &amp; Balasubramaniam, P.</div>
+          <div class="venue">Expert Systems with Applications, 277, 127166</div>
+          <div class="pub-meta">
+            <span class="badge fill">Q1</span>
+            <button class="linkbtn cite-btn" type="button">Copy citation</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub reveal" data-cite="Pinto, L., Gopalan, S., &amp; Balasubramaniam, P. (2022). Quantification on the generalization performance of deep neural network with Tychonoff separation axioms. Information Sciences, 608, 262–285.">
+        <div class="pub-year">2022</div>
+        <div>
+          <h3>Quantification on the Generalization Performance of Deep Neural Network with Tychonoff Separation Axioms</h3>
+          <div class="authors"><b>Pinto, L.</b>, Gopalan, S., &amp; Balasubramaniam, P.</div>
+          <div class="venue">Information Sciences, 608, 262–285</div>
+          <div class="pub-meta">
+            <span class="badge fill">Q1</span>
+            <button class="linkbtn cite-btn" type="button">Copy citation</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub reveal" data-cite="Pinto, L., Gopalan, S., &amp; Balasubramaniam, P. (2021). On the stability and generalization of neural networks with VC dimension and fuzzy feature encoders. Journal of the Franklin Institute, 358(16), 8786–8810.">
+        <div class="pub-year">2021</div>
+        <div>
+          <h3>On the Stability and Generalization of Neural Networks with VC Dimension and Fuzzy Feature Encoders</h3>
+          <div class="authors"><b>Pinto, L.</b>, Gopalan, S., &amp; Balasubramaniam, P.</div>
+          <div class="venue">Journal of the Franklin Institute, 358(16), 8786–8810</div>
+          <div class="pub-meta">
+            <span class="badge fill">Q1</span>
+            <button class="linkbtn cite-btn" type="button">Copy citation</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="no-results" id="noResults">No publications match that filter.</p>
+    <p class="reviewer reveal"><strong>Peer review:</strong> Reviewer for <em>Information Sciences</em> (Elsevier, SCI).</p>
+  </div>
+</section>
+
+<!-- ======================= TALKS ======================= -->
+<section id="talks">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">07</span><h2>Invited Talks</h2><span class="line"></span></div>
+    <p class="talks-intro reveal">Lectures and resource-person sessions at national and international seminars, conferences and faculty development programmes on optimization techniques, machine learning and artificial intelligence.</p>
+    <div class="talks">
+      <div class="talk feature reveal">
+        <div class="kind">Invited talk · ICMMAACI-2022</div>
+        <h3>“Foundations for Gradient-Based Learning in Neural Networks with Linear Algebra”</h3>
+        <p>On the linear-algebraic foundations of gradient-based learning in neural networks.</p>
+      </div>
+      <div class="talk reveal">
+        <div class="kind">Resource session</div>
+        <h3>“Why Mathematical Analysis is Important for Machine Learning and AI”</h3>
+        <p>St. Teresa's College · Farook College · CUSAT</p>
+      </div>
+      <div class="talk reveal">
+        <div class="kind">Resource session</div>
+        <h3>“Optimization Techniques in Neural Networks”</h3>
+        <p>St. Teresa's College · Farook College · CUSAT</p>
+      </div>
+      <div class="talk reveal">
+        <div class="kind">Resource session</div>
+        <h3>“Calculus for Optimization Techniques in Machine Learning”</h3>
+        <p>Aquinas College</p>
+      </div>
+      <div class="talk reveal">
+        <div class="kind">Resource session</div>
+        <h3>“Enhancing Neural Network Classification through Optimization Techniques”</h3>
+        <p>RVS College of Arts and Science, Coimbatore</p>
+      </div>
+      <div class="talk reveal">
+        <div class="kind">Recent talk</div>
+        <h3>“Artificial Intelligence Today: Research Insights, Real-World Impact”</h3>
+        <p>Jyotir Bhavan Institute of Theology and Spirituality (affiliated to the Pontifical Faculty of Theology “Teresianum”, Rome), Kalamassery</p>
+      </div>
+      <div class="talk reveal">
+        <div class="kind">Recent talk</div>
+        <h3>“Understanding Artificial Intelligence and Its Transformative Impact on Modern Education: Opportunities and Challenges”</h3>
+        <p>Guruvayoor Little Flower College</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EDUCATION ======================= -->
+<section id="education" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">08</span><h2>Education</h2><span class="line"></span></div>
+    <div class="edu">
+      <div class="edu-card reveal">
+        <div class="t-date">Dec 2015 — Sep 2021</div>
+        <h3>Ph.D. in Mathematics</h3>
+        <p>Department of Mathematics, Cochin University of Science and Technology</p>
+        <p class="thesis">“An Analytical Approach on the Approximations of Deep Neural Network for Classification Functions in Fuzzy Domain”</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="t-date">Jun 2007 — May 2009</div>
+        <h3>M.Sc. Mathematics</h3>
+        <p>Mar Ivanios College, Thiruvananthapuram, Kerala</p>
+        <p>University of Kerala</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="t-date">Jun 2004 — May 2007</div>
+        <h3>B.Sc. Mathematics</h3>
+        <p>Mar Ivanios College, Thiruvananthapuram, Kerala</p>
+        <p>Mahatma Gandhi University</p>
+      </div>
+    </div>
+    <div class="extras">
+      <div class="reveal"><h4>Technical Skills</h4><p>Python programming · Mathematical writing in LaTeX / Beamer</p></div>
+      <div class="reveal"><h4>Languages</h4><p>English · Malayalam · Hindi</p></div>
+      <div class="reveal"><h4>Academic Service</h4><p>Co-convenor, National Seminar on “Advances in Computational Mathematics 2023”</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CONTACT ======================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">09</span><h2>Contact</h2><span class="line"></span></div>
+    <div class="contact-grid">
+      <p class="lead reveal">I welcome enquiries from prospective doctoral students, interns and collaborators interested in the mathematics of deep learning optimization.</p>
+      <ul class="contact-list reveal">
+        <li><span class="k">Official</span><a href="mailto:linupinto@cusat.ac.in">linupinto@cusat.ac.in</a><button class="copy" data-copy="linupinto@cusat.ac.in">Copy</button></li>
+        <li><span class="k">Personal</span><a href="mailto:linupinto671@gmail.com">linupinto671@gmail.com</a><button class="copy" data-copy="linupinto671@gmail.com">Copy</button></li>
+        <li><span class="k">Scholar</span><a href="https://scholar.google.com/citations?user=psVRYygAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile ↗</a><span></span></li>
+        <li><span class="k">Address</span><span>Department of Mathematics, Cochin University of Science and Technology, Kochi 682022, Kerala, India</span><span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Dr. Linu Pinto</span>
+    <span>Department of Mathematics · CUSAT</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  "use strict";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Year ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- Nav: scrolled state, mobile menu, active link ---------- */
+  const nav = document.getElementById("nav");
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("menu");
+  const toTop = document.getElementById("toTop");
+
+  burger.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open);
+  });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    menu.classList.remove("open"); burger.classList.remove("open"); burger.setAttribute("aria-expanded", false);
+  }));
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle("scrolled", y > 20);
+    toTop.classList.toggle("show", y > 600);
+  };
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener("click", () => window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"}));
+
+  const links = [...menu.querySelectorAll("a")];
+  const sections = links.map(a => document.querySelector(a.getAttribute("href")));
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, {rootMargin: "-45% 0px -50% 0px"});
+  sections.forEach(s => s && spy.observe(s));
+
+  /* ---------- Reveal on scroll + counters ---------- */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-count]").forEach(countUp);
+      revealObs.unobserve(e.target);
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+  function countUp(el){
+    const target = +el.dataset.count;
+    if (reduceMotion) { el.textContent = target; return; }
+    const dur = 1200, t0 = performance.now();
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- Typed research phrases ---------- */
+  const phrases = [
+    "Spectral analysis of gradient flow",
+    "Hybrid quantum–classical networks",
+    "Quantum layers as activation functions",
+    "Activation functions and optimisers",
+    "Wavelet embeddings and convergence theory"
+  ];
+  const typedEl = document.getElementById("typed");
+  if (reduceMotion) {
+    typedEl.textContent = phrases[0];
+  } else {
+    let pi = 0, ci = 0, del = false;
+    (function tick(){
+      const word = phrases[pi];
+      typedEl.textContent = word.slice(0, ci);
+      if (!del && ci < word.length) { ci++; setTimeout(tick, 55); }
+      else if (!del) { del = true; setTimeout(tick, 1900); }
+      else if (ci > 0) { ci--; setTimeout(tick, 25); }
+      else { del = false; pi = (pi + 1) % phrases.length; setTimeout(tick, 350); }
+    })();
+  }
+
+  /* ---------- Hero canvas: a grid under a smoothly varying linear map A(t),
+                 with its eigenvectors drawn when they are real ---------- */
+  const canvas = document.getElementById("field");
+  const ctx = canvas.getContext("2d");
+  const caption = document.getElementById("fieldCaption");
+  let W, H, dpr;
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Keyframe matrices: identity, shear, rotation-scale, symmetric stretch, identity
+  const keys = [
+    {m:[1,0,0,1],          label:"A = I : the identity leaves the plane unchanged"},
+    {m:[1,0.8,0,1],        label:"A = shear : one eigen-direction, the x-axis, is fixed"},
+    {m:[1.5,0.5,0.5,1],    label:"A symmetric : orthogonal eigenvectors, stretched by λ₁, λ₂"},
+    {m:[0.85,-0.55,0.55,0.85], label:"A = rotation · scaling : complex eigenvalues, no real eigenvectors"},
+    {m:[1.4,0,0,0.6],      label:"A = diagonal : the axes are the eigenvectors"}
+  ];
+  const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+  const HOLD = 2600, MOVE = 2200, SEG = HOLD + MOVE;
+
+  function matrixAt(t){
+    const total = SEG * keys.length;
+    const tt = t % total;
+    const i = Math.floor(tt / SEG), local = tt - i * SEG;
+    const a = keys[i], b = keys[(i + 1) % keys.length];
+    if (local < HOLD) return {m:a.m, label:a.label};
+    const s = ease((local - HOLD) / MOVE);
+    return {m: a.m.map((v, k) => v + (b.m[k] - v) * s), label: s > .5 ? b.label : a.label};
+  }
+
+  function eig(m){
+    const [a,b,c,d] = m, tr = a + d, det = a*d - b*c, disc = tr*tr/4 - det;
+    if (disc < 1e-6) return null;
+    const r = Math.sqrt(disc), out = [];
+    [tr/2 + r, tr/2 - r].forEach(l => {
+      let v = Math.abs(b) > 1e-6 ? [b, l - a] : (Math.abs(c) > 1e-6 ? [l - d, c] : (Math.abs(l - a) < 1e-6 ? [1,0] : [0,1]));
+      const n = Math.hypot(v[0], v[1]); out.push({l, v:[v[0]/n, v[1]/n]});
+    });
+    return out;
+  }
+
+  let lastLabel = "";
+  function draw(t){
+    const {m, label} = matrixAt(t);
+    if (label !== lastLabel) { caption.textContent = label; lastLabel = label; }
+    const [a,b,c,d] = m;
+    const cx = W > 900 ? W * 0.86 : W * 0.75, cy = H * 0.62, u = Math.max(38, Math.min(W, H) / 11);
+    const T = (x, y) => [cx + (a*x + b*y) * u, cy - (c*x + d*y) * u];
+    ctx.clearRect(0, 0, W, H);
+
+    const N = 22;
+    ctx.lineWidth = 1;
+    for (let k = -N; k <= N; k++){
+      ctx.strokeStyle = k === 0 ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.13)";
+      ctx.beginPath(); let p = T(k, -N); ctx.moveTo(p[0], p[1]); p = T(k, N); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      ctx.beginPath(); p = T(-N, k); ctx.moveTo(p[0], p[1]); p = T(N, k); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    }
+    // unit circle -> ellipse (image of the unit circle)
+    ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.setLineDash([4,5]);
+    ctx.beginPath();
+    for (let s = 0; s <= 64; s++){ const th = s / 64 * Math.PI * 2; const p = T(Math.cos(th), Math.sin(th)); s ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    // basis vectors
+    const arrow = (x, y, alpha, w) => {
+      const o = T(0,0), p = T(x, y), ang = Math.atan2(p[1]-o[1], p[0]-o[0]);
+      ctx.strokeStyle = ctx.fillStyle = `rgba(255,255,255,${alpha})`; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]);
+      ctx.lineTo(p[0] - 10*Math.cos(ang - .4), p[1] - 10*Math.sin(ang - .4));
+      ctx.lineTo(p[0] - 10*Math.cos(ang + .4), p[1] - 10*Math.sin(ang + .4));
+      ctx.closePath(); ctx.fill();
+    };
+    arrow(1, 0, .95, 2); arrow(0, 1, .95, 2);
+
+    // eigenvector lines (in original coordinates: line through origin in direction v)
+    const ev = eig(m);
+    if (ev){
+      ctx.setLineDash([2,6]); ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(255,255,255,0.6)";
+      ev.forEach(e => {
+        const L = 40, p1 = [cx - e.v[0]*L*u, cy + e.v[1]*L*u], p2 = [cx + e.v[0]*L*u, cy - e.v[1]*L*u];
+        ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+    }
+  }
+
+  if (reduceMotion){
+    draw(SEG * 2 + 10);
+  } else {
+    let visible = true;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
+    const loop = t => { if (visible) draw(t); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- Publication filter ---------- */
+  const search = document.getElementById("pubSearch");
+  const pubs = [...document.querySelectorAll(".pub")];
+  const noRes = document.getElementById("noResults");
+  search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    pubs.forEach(p => {
+      const hit = !q || p.textContent.toLowerCase().includes(q);
+      p.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    noRes.style.display = shown ? "none" : "block";
+  });
+
+  /* ---------- Clipboard helpers ---------- */
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+  async function copyText(text, msg){
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+    }
+    showToast(msg);
+  }
+  document.querySelectorAll(".cite-btn").forEach(btn => btn.addEventListener("click", () => {
+    copyText(btn.closest(".pub").dataset.cite, "Citation copied");
+  }));
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
+    copyText(btn.dataset.copy, "Email copied");
+  }));
+})();
+</script>
+</body>
+</html>
